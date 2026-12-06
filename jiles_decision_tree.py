@@ -3,6 +3,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.model_selection import GridSearchCV
 from preprocess import get_fold,split_data, TARGET,build_preprocessor
+from evaluation import evaluate_model
+
 
 df = pd.read_csv("support2.csv")
 
@@ -50,3 +52,10 @@ best_tree = best_model.named_steps["tree"]
 
 print("Tree depth:", best_tree.get_depth())
 print("Number of leaves:", best_tree.get_n_leaves())
+
+
+X_test = test_def.drop(columns=[TARGET])
+y_test = test_def[TARGET]
+
+print("\nTest results:")
+results = evaluate_model(best_model, X_test, y_test)
