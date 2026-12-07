@@ -8,6 +8,7 @@ from sklearn.metrics import (
     confusion_matrix
 )
 
+#building an evaluation quick access function for anyone who needs it
 
 def evaluate_model(model, X, y):
 
